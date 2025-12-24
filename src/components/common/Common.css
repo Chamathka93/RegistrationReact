@@ -1,0 +1,189 @@
+
+
+.loading-spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    gap: 14px;
+}
+
+.loading-spinner {
+    border-radius: 50%;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.25);
+    border-top-color: #ff6b35;
+    animation: spinGlow 1s linear infinite;
+    box-shadow: 0 0 12px rgba(255, 107, 53, 0.6);
+}
+
+/* Sizes (unchanged behavior) */
+.loading-spinner.small {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+}
+
+.loading-spinner.medium {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+}
+
+.loading-spinner.large {
+    width: 60px;
+    height: 60px;
+    border-width: 4px;
+}
+
+.loading-message {
+    font-size: 15px;
+    color: #64748b;
+    animation: fadePulse 1.6s ease-in-out infinite;
+}
+
+/* Spinner Animation */
+@keyframes spinGlow {
+    0% {
+        transform: rotate(0deg);
+        box-shadow: 0 0 8px rgba(255, 107, 53, 0.4);
+    }
+    100% {
+        transform: rotate(360deg);
+        box-shadow: 0 0 18px rgba(255, 107, 53, 0.8);
+    }
+}
+
+@keyframes fadePulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+
+
+.modal-content {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalPop 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+/* Sizes (unchanged behavior) */
+.modal-content.small {
+    max-width: 400px;
+    width: 100%;
+}
+
+.modal-content.medium {
+    max-width: 600px;
+    width: 100%;
+}
+
+.modal-content.large {
+    max-width: 800px;
+    width: 100%;
+}
+
+
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 30px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* Close Button */
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+}
+
+.modal-close:hover {
+    background: #f1f5f9;
+    color: #111827;
+    transform: rotate(90deg) scale(1.1);
+}
+
+
+
+.modal-body {
+    padding: 28px 30px;
+    color: #374151;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .modal-content {
+        max-height: 95vh;
+    }
+
+    .modal-header {
+        padding: 20px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 18px;
+    }
+}
